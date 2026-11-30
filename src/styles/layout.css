@@ -1,0 +1,215 @@
+/* Clean White Page Shell & First-Viewport Desktop Layout (calibrated for 1440x900) */
+
+#app {
+  min-height: 100dvh;
+  background-color: var(--bg-page);
+}
+
+.dashboard-shell {
+  width: min(1360px, 100%);
+  min-height: 100dvh;
+  margin: 0 auto;
+  padding: 1rem 1.75rem 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+}
+
+/* Top Command Bar (Single line, 48px height) */
+
+.top-command-bar {
+  position: relative;
+  z-index: 40;
+  min-height: 46px;
+  display: grid;
+  grid-template-columns: auto minmax(260px, 460px) auto;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+/* Upper Hero Panorama with Sharp City Photography / Light Sky + Overlapping Liquid-Glass Lens */
+
+.hero-showcase {
+  position: relative;
+  min-height: 222px;
+  border-radius: var(--radius-xl);
+  overflow: hidden;
+  border: 1px solid var(--border-subtle);
+  background-color: var(--sky-stage-bottom);
+  box-shadow:
+    inset 0 1px 0 #ffffff,
+    0 6px 24px -10px rgba(15, 23, 42, 0.08);
+  display: flex;
+  align-items: center;
+  padding: 1.1rem 1.25rem;
+}
+
+.city-sky-stage {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+}
+
+.city-sky-stage__sky {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, var(--sky-stage-top) 0%, var(--sky-stage-bottom) 100%);
+  transition: background var(--duration-scene) ease;
+}
+
+.city-sky-stage__photo {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 45%;
+  opacity: 0;
+  transition: opacity 220ms ease-out;
+}
+
+.city-sky-stage__photo.is-loaded {
+  opacity: 1;
+}
+
+.city-sky-stage__canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+/* Soft left-edge feather so the photo stays crisp on the right while harmonizing under the white glass lens */
+.city-sky-stage__scrim {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    90deg,
+    rgba(246, 248, 251, 0.56) 0%,
+    rgba(246, 248, 251, 0.14) 55%,
+    rgba(246, 248, 251, 0) 100%
+  );
+  pointer-events: none;
+}
+
+.hero-lens-host {
+  position: relative;
+  z-index: 2;
+  width: min(600px, 60%);
+}
+
+/* Dense, Clean Main Grid (fits cleanly inside 1440x900 first viewport) */
+
+.dashboard-grid {
+  flex: 1;
+  display: grid;
+  grid-template-columns: minmax(0, 1.56fr) minmax(350px, 1fr);
+  grid-template-rows: auto 1fr;
+  gap: 0.9rem;
+  align-items: stretch;
+}
+
+.hourly-panel {
+  grid-column: 1;
+  grid-row: 1;
+  padding: 1.05rem 1.25rem;
+}
+
+.metrics-panel {
+  grid-column: 1;
+  grid-row: 2;
+  padding: 1.05rem 1.25rem;
+}
+
+.daily-panel {
+  grid-column: 2;
+  grid-row: 1 / span 2;
+  padding: 1.05rem 1.25rem;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Tablet Layout (768px - 1023px) */
+
+@media (max-width: 1023px) {
+  .dashboard-shell {
+    padding: 0.95rem 1.25rem 1.75rem;
+  }
+
+  .top-command-bar {
+    grid-template-columns: auto minmax(200px, 1fr) auto;
+  }
+
+  .hero-lens-host {
+    width: min(560px, 76%);
+  }
+
+  .dashboard-grid {
+    grid-template-columns: 1fr;
+    grid-template-rows: auto;
+  }
+
+  .hourly-panel,
+  .metrics-panel,
+  .daily-panel {
+    grid-column: 1;
+    grid-row: auto;
+  }
+}
+
+/* Independent Mobile Layout (<= 767px, optimized for 390x844) */
+
+@media (max-width: 767px) {
+  .dashboard-shell {
+    padding: 0.75rem 0.85rem 1.75rem;
+    gap: 0.75rem;
+  }
+
+  .top-command-bar {
+    grid-template-columns: 1fr auto;
+    grid-template-areas:
+      'brand actions'
+      'search search';
+    row-gap: 0.55rem;
+  }
+
+  .brand-cluster {
+    grid-area: brand;
+  }
+
+  .command-actions {
+    grid-area: actions;
+  }
+
+  .search-command {
+    grid-area: search;
+  }
+
+  .hero-showcase {
+    min-height: 235px;
+    padding: 4.5rem 0.75rem 0.75rem;
+    align-items: flex-end;
+  }
+
+  .city-sky-stage__scrim {
+    background: linear-gradient(
+      180deg,
+      rgba(246, 248, 251, 0) 0%,
+      rgba(246, 248, 251, 0.25) 45%,
+      rgba(246, 248, 251, 0.72) 100%
+    );
+  }
+
+  .hero-lens-host {
+    width: 100%;
+  }
+
+  .hourly-panel,
+  .metrics-panel,
+  .daily-panel {
+    padding: 0.95rem 1rem;
+  }
+}

@@ -1,0 +1,162 @@
+:root {
+  /* Clean White & Soft Neutral Palette */
+  --bg-page: #f6f8fb;
+  --bg-surface: #ffffff;
+  --bg-subtle: #f1f5f9;
+  --bg-subtle-hover: #e8eef5;
+
+  /* Crisp High-Contrast Typography */
+  --text-primary: #0b1220;
+  --text-secondary: #334155;
+  --text-muted: #64748b;
+  --text-subtle: #94a3b8;
+
+  /* Defined Edges & Reflections */
+  --border-subtle: rgba(15, 23, 42, 0.075);
+  --border-medium: rgba(15, 23, 42, 0.12);
+  --border-glass-white: rgba(255, 255, 255, 0.92);
+
+  /* Restrained Weather-Specific Accents (only for icons, chart strokes, and small badges) */
+  --accent-weather: #0284c7;
+  --accent-weather-soft: rgba(2, 132, 199, 0.1);
+  --accent-icon: #0284c7;
+  --sky-stage-top: #dcebfb;
+  --sky-stage-bottom: #f3f7fc;
+
+  /* Typography */
+  --font-display: 'Outfit', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+
+  /* Consistent Shape Scale */
+  --radius-xl: 22px;
+  --radius-lg: 18px;
+  --radius-md: 12px;
+  --radius-pill: 999px;
+
+  /* Fast, Snappy Timings (120-220ms) */
+  --ease-snappy: cubic-bezier(0.2, 0.9, 0.3, 1);
+  --duration-fast: 130ms;
+  --duration-normal: 190ms;
+  --duration-scene: 240ms;
+}
+
+/* Restrained Weather Accent Calibration (never full-screen gradients) */
+
+[data-atmosphere='clear-day'] {
+  --accent-weather: #0284c7;
+  --accent-weather-soft: rgba(2, 132, 199, 0.1);
+  --accent-icon: #d97706;
+  --sky-stage-top: #d6eafc;
+  --sky-stage-bottom: #f4f8fd;
+}
+
+[data-atmosphere='clear-night'] {
+  --accent-weather: #3b5bdb;
+  --accent-weather-soft: rgba(59, 91, 219, 0.1);
+  --accent-icon: #3b5bdb;
+  --sky-stage-top: #dbe3f2;
+  --sky-stage-bottom: #f2f5fa;
+}
+
+[data-atmosphere='cloudy'] {
+  --accent-weather: #0284c7;
+  --accent-weather-soft: rgba(2, 132, 199, 0.09);
+  --accent-icon: #475569;
+  --sky-stage-top: #e2e8f0;
+  --sky-stage-bottom: #f5f7fa;
+}
+
+[data-atmosphere='fog'] {
+  --accent-weather: #475569;
+  --accent-weather-soft: rgba(71, 85, 105, 0.1);
+  --accent-icon: #64748b;
+  --sky-stage-top: #e5eaef;
+  --sky-stage-bottom: #f6f8fa;
+}
+
+[data-atmosphere='rain'] {
+  --accent-weather: #0284c7;
+  --accent-weather-soft: rgba(2, 132, 199, 0.11);
+  --accent-icon: #0284c7;
+  --sky-stage-top: #d8e5f2;
+  --sky-stage-bottom: #f1f6fa;
+}
+
+[data-atmosphere='storm'] {
+  --accent-weather: #4f46e5;
+  --accent-weather-soft: rgba(79, 70, 229, 0.1);
+  --accent-icon: #4f46e5;
+  --sky-stage-top: #d5dceb;
+  --sky-stage-bottom: #eff2f8;
+}
+
+[data-atmosphere='snow'] {
+  --accent-weather: #0369a1;
+  --accent-weather-soft: rgba(3, 105, 161, 0.1);
+  --accent-icon: #0284c7;
+  --sky-stage-top: #e1eef8;
+  --sky-stage-bottom: #f7fbfe;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  font-size: 16px;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+body {
+  min-height: 100dvh;
+  font-family: var(--font-sans);
+  color: var(--text-primary);
+  background-color: var(--bg-page);
+  line-height: 1.45;
+  overflow-x: hidden;
+}
+
+button,
+input {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  background: none;
+  border: none;
+  cursor: pointer;
+}
+
+button:disabled {
+  cursor: not-allowed;
+  opacity: 0.5;
+}
+
+ul,
+ol {
+  list-style: none;
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent-weather);
+  outline-offset: 2px;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
